@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<view xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:Config/etc/view.xsd">
+    <media>
+        <images module="Magento_Catalog">
+            <image id="product_hover_image" type="product_hover_image">
+                <width>300</width>
+                <height>375</height>
+            </image>
+            <image id="product_hover_image-srcset-1" type="product_hover_image">
+                <width>230</width>
+                <height>287</height>
+            </image>
+            <image id="product_hover_image-srcset-2" type="product_hover_image">
+                <width>260</width>
+                <height>325</height>
+            </image>
+            <image id="product_hover_image-srcset-3" type="product_hover_image">
+                <width>330</width>
+                <height>412</height>
+            </image>
+            <image id="product_hover_image-srcset-4" type="product_hover_image">
+                <width>380</width>
+                <height>475</height>
+            </image>
+            <image id="product_hover_image-srcset-5" type="product_hover_image">
+                <width>460</width>
+                <height>575</height>
+            </image>
+            <image id="product_hover_image-srcset-6" type="product_hover_image">
+                <width>600</width>
+                <height>750</height>
+            </image>
+        </images>
+    </media>
+
+    <vars module="Swissup_Breeze">
+        <var name="sizes">
+            <var name="product_hover_image"><![CDATA[
+                (min-width: 1536px) 300px,
+                (min-width: 1024px) 230px,
+                (min-width: 768px) 165px,
+                (min-width: 640px) 190px,
+                calc(50vw - 2rem)
+            ]]></var>
+        </var>
+    </vars>
+</view>

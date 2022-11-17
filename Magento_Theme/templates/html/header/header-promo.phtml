@@ -1,0 +1,15 @@
+<?php
+/**
+ * Elogic BreezeTheme - Header Promo
+ * Header promotion in the header
+ */
+
+/* @var \Elogic\BreezeTheme\Block\Html\ThemeConfigs $block */
+/* @var \Magento\Framework\Escaper $escaper */
+?>
+
+<?php $promo = $block->getHeaderPromo(); ?>
+
+<?php if ($promo) : ?>
+    <?= htmlspecialchars_decode($escaper->escapeHtml($promo)); ?>
+<?php endif; ?>

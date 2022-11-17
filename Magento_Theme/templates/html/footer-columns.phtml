@@ -1,0 +1,48 @@
+<?php
+/**
+ * Elogic BreezeTheme - footer columns
+ * Dynamically adds columns to the footer
+ */
+
+/* @var \Elogic\BreezeTheme\Block\Html\ThemeConfigs $block */
+/* @var \Magento\Framework\Escaper $escaper */
+?>
+
+<?php
+    $footerColumns = $block->getFooterColumns();
+    $socialMedia = $block->getChildHtml('social-media');
+?>
+
+<?php if (!empty($footerColumns)) : ?>
+    <?php $index = 0 ?>
+
+    <?php foreach ($footerColumns as $column) : $index ++; ?>
+        <div class="footer-column footer-column-<?= $index ?>" data-mage-init='{"footerColumnAccordion":{}}'>
+            <h2 class="footer-column__title" data-role="trigger">
+                <span><?= $escaper->escapeHtml($column['title']); ?></span>
+            </h2>
+
+            <div class="footer-column__content" data-role="content" style="display: none;">
+                <?php if ($column['content']) : ?>
+                    <p><?= $escaper->escapeHtml($column['content']); ?></p>
+                <?php endif; ?>
+
+                <?php if ($footerLinks = $block->getFooterLinks($index)) : ?>
+                    <ul class="footer-column__links">
+                        <?php foreach ($footerLinks as $links) : ?>
+                            <li>
+                                <a href="<?= $escaper->escapeUrl($links['link']); ?>">
+                                    <span><?= $escaper->escapeHtml($links['label']); ?></span>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+
+                <?php if ($index === 4) : ?>
+                    <?= $socialMedia ?>
+                <?php endif; ?>
+            </div>
+        </div>
+    <?php endforeach; ?>
+<?php endif; ?>

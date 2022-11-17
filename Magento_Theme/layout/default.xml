@@ -1,0 +1,96 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Default
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <link rel="preload" src_type="url" src="fonts/Montserrat-Regular.woff2"/>
+    </head>
+
+    <body>
+        <!-- Add Header Columns -->
+        <referenceContainer name="header-wrapper">
+            <container name="header.primary" htmlTag="div" htmlClass="header__column header__column--primary" />
+            <container name="header.secondary" htmlTag="div" htmlClass="header__column header__column--secondary" />
+            <container name="header.tertiary" htmlTag="div" htmlClass="header__column header__column--tertiary" />
+            <container name="header.quaternary" htmlTag="div" htmlClass="header__column header__column--quaternary" />
+        </referenceContainer>
+
+        <move element="logo" destination="header.primary" />
+        <move element="top.search" destination="header.tertiary" />
+        <move element="currency" destination="header.quaternary" before="-" />
+        <move element="minicart" destination="header.quaternary" />
+        <move element="navigation.wrapper" destination="header.container" after="-" />
+        <move element="form.subscribe" destination="footer-top" before="-" />
+
+        <referenceBlock name="footer_links" remove="true" />
+
+        <!-- Add Header Promotion -->
+        <referenceContainer name="header.panel">
+            <block class="Elogic\BreezeTheme\Block\Html\ThemeConfigs"
+                   name="header.panel.promotion"
+                   template="Magento_Theme::html/header/header-promo.phtml" />
+        </referenceContainer>
+
+        <!-- Add Header Additional links -->
+        <referenceContainer name="header.secondary">
+            <block class="Elogic\BreezeTheme\Block\Html\ThemeConfigs"
+                   name="header.links"
+                   template="Magento_Theme::html/header/header-links.phtml"
+                   after="-" />
+        </referenceContainer>
+
+        <!-- Add Toggle Nav -->
+        <referenceContainer name="header.quaternary">
+            <block class="Magento\Theme\Block\Html\Header\Logo"
+                   name="floating.menu"
+                   template="Magento_Theme::html/header/logo.phtml"
+                   before="-">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Elogic\BreezeTheme\ViewModel\FloatingMobileLinks</argument>
+                    <argument name="floating_links" xsi:type="boolean">true</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+
+        <referenceBlock name="logo">
+            <arguments>
+                <argument name="view_model" xsi:type="object">Elogic\BreezeTheme\ViewModel\FloatingMobileLinks</argument>
+                <argument name="floating_links" xsi:type="boolean">false</argument>
+            </arguments>
+        </referenceBlock>
+
+
+        <!-- Mobile menu -->
+        <referenceBlock name="store.menu">
+            <block class="Elogic\BreezeTheme\Block\Html\ThemeConfigs"
+                   name="store.info"
+                   template="Magento_Theme::html/store-info.phtml"
+                   after="-" />
+        </referenceBlock>
+
+
+        <!-- Move Newsletter Subscription to a separate block -->
+        <referenceContainer name="footer-container">
+            <container name="footer.bottom" htmlTag="div" htmlClass="footer-bottom footer content">
+                <block class="Elogic\BreezeTheme\Block\Html\ThemeConfigs"
+                       name="payment.methods"
+                       template="Magento_Theme::html/payment-methods.phtml" />
+            </container>
+        </referenceContainer>
+        <move element="copyright" destination="footer.bottom" before="-"/>
+
+
+        <!-- Add Social links to the footer column -->
+        <referenceContainer name="footer">
+            <block class="Elogic\BreezeTheme\Block\Html\ThemeConfigs" name="footer.columns" template="Magento_Theme::html/footer-columns.phtml">
+                <block class="Elogic\BreezeTheme\Block\Html\ThemeConfigs"
+                       name="social.media" as="social-media"
+                       template="Magento_Theme::html/social-media.phtml" />
+            </block>
+        </referenceContainer>
+
+    </body>
+</page>
